@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusCare - Maintenance Tracker</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <header class="topbar">
+        <div>
+            <h2>Campus Dashboard</h2>
+            <p>Manage and track campus maintenance issues.</p>
+        </div>
+
+        <button class="primary-btn" id="reportButton">
+            + Report an Issue
+        </button>
+    </header>
+
+    <!-- Welcome section -->
+    <section class="welcome">
+
+        <div class="welcome-content">
+            <span class="welcome-tag">CAMPUS OPERATIONS</span>
+
+            <h1>A Better Campus Starts<br>With Better Care.</h1>
+
+            <p>
+                Report issues, track progress and keep your campus
+                running smoothly.
+            </p>
+
+            <button class="hero-btn" id="heroReportButton">
+                Report an Issue →
+            </button>
+        </div>
+
+        <!-- College campus image -->
+        <div class="hero-image">
+            <img src="/static/campus.webp" alt="Our College Campus">
+        </div>
+
+    </section>
+
+    <!-- Dashboard cards -->
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon purple">▤</div>
+            <p>Total Requests</p>
+            <h2 id="total">0</h2>
+            <small>All reported issues</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">◷</div>
+            <p>Open Requests</p>
+            <h2 id="open">0</h2>
+            <small>Waiting for action</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon blue">↻</div>
+            <p>In Progress</p>
+            <h2 id="progress">0</h2>
+            <small>Currently being fixed</small>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">✓</div>
+            <p>Resolved</p>
+            <h2 id="resolved">0</h2>
+            <small>Successfully completed</small>
+        </div>
+
+    </section>
+
+    <!-- Report form -->
+    <section class="content-card" id="reportSection">
+
+        <div class="section-heading">
+            <div>
+                <h2>1. Report a New Issue</h2>
+                <p>Enter the location and explain the problem.</p>
+            </div>
+        </div>
+
+        <form id="requestForm">
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="location">Campus Location</label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Example: Block B, Room 204"
+                        maxlength="100"
+                        required>
+                </div>
+
+                <div class="field">
+                    <label for="description">Problem Description</label>
+
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="Example: Fan is not working"
+                        maxlength="255"
+                        required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn" id="submitButton">
+                Submit Request
+            </button>
+
+        </form>
+    </section>
+
+    <!-- Track requests -->
+    <section class="content-card" id="requestsSection">
+
+        <div class="section-heading requests-heading">
+            <div>
+                <h2>2. Track Maintenance Requests</h2>
+                <p>View reported problems and their current status.</p>
+            </div>
+
+            <button class="secondary-btn" id="refreshButton">
+                ↻ Refresh
+            </button>
+        </div>
+
+        <div class="table-toolbar">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search by location or problem...">
+
+            <select id="statusFilter">
+                <option value="all">All Requests</option>
+                <option value="open">Open</option>
+                <option value="in_progress">In Progress</option>
+                <option value="resolved">Resolved</option>
+            </select>
+
+        </div>
+
+        <p class="result-count" id="resultCount">
+            Showing 0 requests
+        </p>
+
+        <div class="table-container">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Location</th>
+                        <th>Problem</th>
+                        <th>Current Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="requestList">
+                    <tr>
+                        <td colspan="5" class="empty-message">
+                            Loading requests...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <p class="staff-note">
+            Staff can update the status after working on a reported issue.
+        </p>
+
+    </section>
+
+    <footer>
+        CampusCare | Making our campus better, one issue at a time.
+    </footer>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>
